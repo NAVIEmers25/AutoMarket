@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMarket Elite - Venta y Renta de Vehículos Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar Premium -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-logo">
+                    <i class="fas fa-car me-2"></i>
+                    <span>AutoMarket</span>
+                    <span class="brand-elite">ELITE</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalogo.html">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ventas.html">Ventas</a>
+                    </li>
+                    <!-- Botones de autenticación (se ocultan cuando el usuario está logueado) -->
+                    <li class="nav-item" id="loginBtn">
+                        <a class="nav-link" href="login.html">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item" id="registerBtn">
+                        <a class="nav-link btn-premium" href="registro.html">Registrarse</a>
+                    </li>
+                    <!-- Menú de usuario (se muestra cuando el usuario está logueado) -->
+                    <li class="nav-item dropdown" id="userMenu" style="display: none;">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="userName">Usuario</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Mi Perfil</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-shopping-cart me-2"></i>Mis Compras</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Configuración</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+    <!-- Hero Section Épica -->
+<section class="hero-premium">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="title-gradient">Encuentra</span>
+                            <span class="title-main">Tu Vehículo Perfecto</span>
+                        </h1>
+                        <p class="hero-subtitle">Descubre nuestra selección de vehículos confiables y de calidad para compra o renta. La mejor opción en El Salvador para familias y profesionales.</p>
+                        <div class="hero-buttons">
+                            <a href="catalogo.html" class="btn btn-premium-lg">
+                                <i class="fas fa-search me-2"></i>Explorar Catálogo
+                            </a>
+                            <a href="registro.html" class="btn btn-outline-premium">
+                                <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                            </a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Vehículos</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-label">Clientes Satisfechos</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Soporte</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="floating-card card-premium">
+                            <div class="car-badge premium-badge">POPULAR</div>
+                            <i class="fas fa-sedan"></i>
+                            <h4>Toyota Corolla 2024</h4>
+                            <div class="price-tag">$25,000</div>
+                        </div>
+                        <div class="floating-card card-luxury">
+                            <div class="car-badge luxury-badge">FAMILIAR</div>
+                            <i class="fas fa-car-side"></i>
+                            <h4>Honda CR-V 2023</h4>
+                            <div class="price-tag">$32,000</div>
+                        </div>
+                        <div class="floating-card card-sport">
+                            <div class="car-badge sport-badge">ECONÓMICO</div>
+                            <i class="fas fa-car-alt"></i>
+                            <h4>Hyundai Tucson 2023</h4>
+                            <div class="price-tag">$28,500</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Marcas Destacadas -->
+<section class="brands-section">
+    <div class="container">
+        <div class="brands-scroll">
+            <div class="brand-item">
+                <i class="fab fa-toyota"></i>
+                <span>Toyota</span>
+            </div>
+            <div class="brand-item">
+                <i class="fas fa-honda"></i>
+                <span>Honda</span>
+            </div>
+            <div class="brand-item">
+                <i class="fab fa-ford"></i>
+                <span>Ford</span>
+            </div>
+            <div class="brand-item">
+                <i class="fas fa-hyundai"></i>
+                <span>Hyundai</span>
+            </div>
+            <div class="brand-item">
+                <i class="fas fa-nissan"></i>
+                <span>Nissan</span>
+            </div>
+            <div class="brand-item">
+                <i class="fas fa-chevrolet"></i>
+                <span>Chevrolet</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Vehículos Destacados -->
+ <!--<section class="featured-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Vehículos <span class="highlight">Destacados</span></h2>
+            <p class="section-subtitle">Nuestra selección de vehículos más populares y confiables</p>
+        </div>
+        <div class="row g-4" id="featured-vehicles">
+            Los vehículos se cargan dinámicamente 
+        </div>
+    </div>
+</section> -->
+
+ <!-- NUEVA SECCIÓN: Mini Catálogo de Imágenes -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Galería <span class="highlight">Exclusiva</span></h2>
+                <p class="section-subtitle">Descubre nuestros vehículos premium con imágenes reales</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Toyota Corolla -->
+                <div class="gallery-card">
+                    <div class="car-badge">NUEVO</div>
+                    <div class="car-image">
+                        <img src="https://www.buyatoyota.com/sharpr/bat/assets/img/vehicle-info/Corolla_Hybrid/2023/hero_image_corollahybrid.png" 
+                             alt="Toyota Corolla 2023" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Toyota Corolla 2023</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 28,000 km</span>
+                            <span><i class="fas fa-gas-pump"></i> Híbrido</span>
+                        </div>
+                        <div class="car-price">$22,500</div>
+                        <div class="car-features">
+                            <span class="feature-tag">Automático</span>
+                            <span class="feature-tag">Aire Acondicionado</span>
+                            <span class="feature-tag">Cámara de Retroceso</span>
+                        </div>
+                        <div class="car-action">
+                            <a href="catalogo.html" class="btn-details">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Honda CR-V -->
+                <div class="gallery-card">
+                    <div class="car-badge" style="background: #f59e0b;">POPULAR</div>
+                    <div class="car-image">
+                        <img src="https://www.honda.co.nz/assets/resized/img/CR-V%202023/CR-V%20Sport%207/HON0034-CR-V%20Sport7_Blue%20Metalic-0-700-0-350-crop-aspect.png?k=0eef4f4ad8" 
+                             alt="Honda CR-V 2023" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Honda CR-V 2022</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 15,000 km</span>
+                            <span><i class="fas fa-gas-pump"></i> Gasolina</span>
+                        </div>
+                        <div class="car-price">$28,750</div>
+                        <div class="car-features">
+                            <span class="feature-tag">4x4</span>
+                            <span class="feature-tag">Techo Panorámico</span>
+                            <span class="feature-tag">Asientos de Cuero</span>
+                        </div>
+                        <div class="car-action">
+                            <a href="catalogo.html" class="btn-details">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hyundai Tucson -->
+                <div class="gallery-card">
+                    <div class="car-badge" style="background: #ef4444;">OFERTA</div>
+                    <div class="car-image">
+                        <img src="https://di-uploads-pod28.dealerinspire.com/rairdonshyundaiofbellingham/uploads/2022/10/2023-hyundai-tucson-INTENSE-BLUE.png" 
+                             alt="Hyundai Tucson 2023" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Hyundai Tucson 2023</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 22,500 km</span>
+                            <span><i class="fas fa-gas-pump"></i> Diésel</span>
+                        </div>
+                        <div class="car-price">$28,500</div>
+                        <div class="car-features">
+                            <span class="feature-tag">Turbo</span>
+                            <span class="feature-tag">Sistema de Sonido Premium</span>
+                            <span class="feature-tag">Control de Crucero</span>
+                        </div>
+                        <div class="car-action">
+                            <a href="catalogo.html" class="btn-details">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ford Explorer -->
+                <div class="gallery-card">
+                    <div class="car-badge" style="background: #8b5cf6;">LUJO</div>
+                    <div class="car-image">
+                        <img src="https://crdms.images.consumerreports.org/c_lfill,w_480,q_auto,f_auto/prod/cars/cr/car-versions/28754-2024-ford-explorer-xlt" 
+                             alt="Ford Explorer 2024" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Ford Explorer 2024</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-calendar"></i> 2024</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 8,000 km</span>
+                            <span><i class="fas fa-gas-pump"></i> Híbrido</span>
+                        </div>
+                        <div class="car-price">$45,000</div>
+                        <div class="car-features">
+                            <span class="feature-tag">7 Asientos</span>
+                            <span class="feature-tag">Asientos Calefaccionados</span>
+                            <span class="feature-tag">Sistema de Estacionamiento</span>
+                        </div>
+                        <div class="car-action">
+                            <a href="catalogo.html" class="btn-details">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nissan Sentra -->
+                <div class="gallery-card">
+                    <div class="car-badge" style="background: #06b6d4;">ECONÓMICO</div>
+                    <div class="car-image">
+                        <img src="https://res.cloudinary.com/wpchile/image/upload//w_700,f_auto,q_auto:good/kovacsecrm/bms_producto_mutimedia/1539/naranja-bitono.png" 
+                             alt="Nissan Sentra 2023" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Nissan Sentra 2025</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-calendar"></i> 2025</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 18,000 km</span>
+                            <span><i class="fas fa-gas-pump"></i> Gasolina</span>
+                        </div>
+                        <div class="car-price">$21,500</div>
+                        <div class="car-features">
+                            <span class="feature-tag">Bajo Consumo</span>
+                            <span class="feature-tag">Sistema de Navegación</span>
+                            <span class="feature-tag">Control de Estabilidad</span>
+                        </div>
+                        <div class="car-action">
+                            <a href="catalogo.html" class="btn-details">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chevrolet Onix -->
+                <div class="gallery-card">
+                    <div class="car-badge" style="background: #84cc16;">RECOMENDADO</div>
+                    <div class="car-image">
+                        <img src="https://www.induautochevrolet.com/content/dam/chevrolet/sa/ec/es/master/index/models/onix-sedan/02-colorizer/color-onix-turbo-sedan-azul.png?imwidth=1920" 
+                             alt="Chevrolet Onix 2024" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Chevrolet Onix 2024</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-calendar"></i> 2024</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 5,000 km</span>
+                            <span><i class="fas fa-gas-pump"></i> Gasolina</span>
+                        </div>
+                        <div class="car-price">$18,900</div>
+                        <div class="car-features">
+                            <span class="feature-tag">Compacto</span>
+                            <span class="feature-tag">Económico</span>
+                            <span class="feature-tag">Excelente Manejo</span>
+                        </div>
+                        <div class="car-action">
+                            <a href="catalogo.html" class="btn-details">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-more-container">
+                <a href="catalogo.html" class="btn-view-more">
+                    <i class="fas fa-arrow-right me-1"></i> Ver Catálogo Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Servicios Premium -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Servicios <span class="highlight">De Calidad</span></h2>
+            <p class="section-subtitle">Experiencia automotriz confiable a tu alcance</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card premium-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Venta Garantizada</h4>
+                    <p>Selección de vehículos con certificación y garantía extendida para tu tranquilidad.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Garantía Extendida</span>
+                        <span><i class="fas fa-check"></i> Financiamiento</span>
+                        <span><i class="fas fa-check"></i> Inspección Completa</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card premium-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h4>Renta Confiable</h4>
+                    <p>Servicio de renta por día, semana o mes con vehículos en perfecto estado.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Seguro Incluido</span>
+                        <span><i class="fas fa-check"></i> Mantenimiento</span>
+                        <span><i class="fas fa-check"></i> Asistencia 24/7</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card premium-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Mantenimiento</h4>
+                    <p>Servicio de mantenimiento con técnicos certificados y repuestos de calidad.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Técnicos Certificados</span>
+                        <span><i class="fas fa-check"></i> Repuestos Garantizados</span>
+                        <span><i class="fas fa-check"></i> Servicio Rápido</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>¿Listo para Encontrar tu Vehículo Ideal?</h2>
+            <p>Únete a miles de clientes satisfechos y descubre la mejor forma de comprar o rentar tu próximo vehículo</p>
+            <div class="cta-buttons">
+                <a href="registro.html" class="btn btn-premium-xl">
+                    <i class="fas fa-rocket me-2"></i>Comenzar Ahora
+                </a>
+                <a href="catalogo.html" class="btn btn-outline-premium-xl">
+                    <i class="fas fa-car me-2"></i>Ver Vehículos
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer Premium -->
+<footer class="premium-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-car me-2"></i>
+                        <span>AutoMarket</span>
+                        <span class="brand-elite">Plus</span>
+                    </div>
+                    <p>Tu destino confiable para la compra y renta de vehículos de calidad. Experiencia automotriz con garantía y soporte.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h5>Enlaces Rápidos</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="ventas.html">Ventas</a></li>
+                    <li><a href="login.html">Ingresar</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Servicios</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Compra de Vehículos</a></li>
+                    <li><a href="#">Renta de Vehículos</a></li>
+                    <li><a href="#">Financiamiento</a></li>
+                    <li><a href="#">Mantenimiento</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Contacto</h5>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Principal #123, San Salvador</p>
+                    <p><i class="fas fa-phone"></i> +503 2275-8888</p>
+                    <p><i class="fas fa-envelope"></i> info@automarket.com</p>
+                    <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AutoMarket Plus. Todos los derechos reservados. | Diseñado con pasión por la calidad</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

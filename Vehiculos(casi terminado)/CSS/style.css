@@ -1,0 +1,1143 @@
+/* ===== VARIABLES Y CONFIGURACIÓN ===== */
+:root {
+    --primario: #2563eb;
+    --primario-oscuro: #1d4ed8;
+    --secundario: #7c3aed;
+    --acento: #8b5cf6;
+    --exito: #10b981;
+    --advertencia: #f59e0b;
+    --peligro: #ef4444;
+    --oscuro: #1f2937;
+    --mas-oscuro: #111827;
+    --claro: #f8fafc;
+    --gris: #6b7280;
+    
+    --gradiente-primario: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    --gradiente-secundario: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    --gradiente-oscuro: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    
+    --sombra-suave: 0 2px 4px rgba(0,0,0,0.1);
+    --sombra-media: 0 4px 6px rgba(0,0,0,0.1);
+    --sombra-grande: 0 10px 15px rgba(0,0,0,0.1);
+    --sombra-extra: 0 20px 25px rgba(0,0,0,0.15);
+    --sombra-doble: 0 25px 50px rgba(0,0,0,0.25);
+    
+    --radio-borde: 12px;
+    --radio-borde-grande: 20px;
+    --radio-borde-extra: 30px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    color: var(--oscuro);
+    background: var(--claro);
+    overflow-x: hidden;
+}
+
+/* ===== BARRA DE NAVEGACIÓN ===== */
+.custom-navbar {
+    background: rgba(31, 41, 55, 0.95) !important;
+    backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.barra-navegacion {
+    background: rgba(31, 41, 55, 0.95) !important;
+    backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.custom-navbar.scrolled,
+.barra-navegacion.desplazada {
+    background: rgba(31, 41, 55, 0.98) !important;
+    padding: 0.5rem 0;
+}
+
+.brand-logo,
+.logo-marca {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.brand-elite,
+.marca-premium {
+    background: var(--gradiente-primario);
+    /* CORREGIDO: Propiedades estándar y de compatibilidad */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin-left: 0.5rem;
+    font-weight: 800;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem !important;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.activo {
+    background: var(--gradiente-primario);
+    transform: translateY(-2px);
+}
+
+.btn-premium,
+.boton-registro {
+    background: var(--gradiente-primario);
+    border: none;
+    border-radius: 25px;
+    padding: 0.5rem 1.5rem !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: white !important;
+}
+
+.btn-premium:hover,
+.boton-registro:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-grande);
+}
+
+/* ===== SECCIÓN HERO ===== */
+.hero-premium,
+.seccion-hero {
+    background: var(--gradiente-oscuro);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-premium::before,
+.seccion-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%232563eb" fill-opacity="0.05" points="0,1000 1000,0 1000,1000"/></svg>');
+    background-size: cover;
+}
+
+.hero-overlay,
+.fondo-hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+}
+
+.hero-content,
+.contenido-hero {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title,
+.titulo-hero {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.title-gradient,
+.titulo-destacado {
+    background: var(--gradiente-primario);
+    /* CORREGIDO: Propiedades estándar y de compatibilidad */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: block;
+    font-size: 1.2em;
+}
+
+.title-main,
+.titulo-principal {
+    color: white;
+    display: block;
+    font-size: 1.5em;
+}
+
+.hero-subtitle,
+.subtitulo-hero {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+
+.hero-buttons,
+.botones-hero {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.btn-premium-lg,
+.boton-principal-lg {
+    background: var(--gradiente-primario);
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 2rem;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra-grande);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-premium-lg:hover,
+.boton-principal-lg:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-extra);
+    color: white;
+}
+
+.btn-outline-premium,
+.boton-secundario {
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 1rem 2rem;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline-premium:hover,
+.boton-secundario:hover {
+    border-color: var(--primario);
+    background: rgba(37, 99, 235, 0.1);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.hero-stats,
+.estadisticas-hero {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-item,
+.item-estadistica {
+    text-align: center;
+}
+
+.stat-number,
+.numero-estadistica {
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--gradiente-primario);
+    /* CORREGIDO: Propiedades estándar y de compatibilidad */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.stat-label,
+.etiqueta-estadistica {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+/* ===== VISUAL HERO ===== */
+.hero-visual,
+.visual-hero {
+    position: relative;
+    height: 500px;
+}
+
+.floating-card,
+.tarjeta-flotante {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radio-borde-grande);
+    padding: 1.5rem;
+    text-align: center;
+    color: white;
+    box-shadow: var(--sombra-extra);
+    transition: all 0.3s ease;
+}
+
+.floating-card:hover,
+.tarjeta-flotante:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.card-premium,
+.tarjeta-popular {
+    top: 10%;
+    left: 10%;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.card-luxury,
+.tarjeta-familiar {
+    top: 50%;
+    right: 10%;
+    animation: flotar 3s ease-in-out infinite 1s;
+}
+
+.card-sport,
+.tarjeta-economico {
+    bottom: 10%;
+    left: 30%;
+    animation: flotar 3s ease-in-out infinite 2s;
+}
+
+.car-badge,
+.etiqueta-vehiculo {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.premium-badge,
+.etiqueta-popular { 
+    background: var(--gradiente-primario); 
+}
+.luxury-badge,
+.etiqueta-familiar { 
+    background: var(--gradiente-secundario); 
+}
+.sport-badge,
+.etiqueta-economico { 
+    background: linear-gradient(135deg, #f59e0b, #ef4444); 
+}
+
+.floating-card i,
+.tarjeta-flotante i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.floating-card h4,
+.tarjeta-flotante h4 {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.price-tag,
+.precio {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--gradiente-primario);
+    /* CORREGIDO: Propiedades estándar y de compatibilidad */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ===== SECCIÓN MARCAS ===== */
+.brands-section,
+.seccion-marcas {
+    background: white;
+    padding: 3rem 0;
+    overflow: hidden;
+}
+
+.brands-scroll,
+.carrusel-marcas {
+    display: flex;
+    gap: 3rem;
+    animation: desplazar 30s linear infinite;
+}
+
+.brand-item,
+.item-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--oscuro);
+    white-space: nowrap;
+}
+
+.brand-item i,
+.item-marca i {
+    font-size: 1.5rem;
+    color: var(--primario);
+}
+
+@keyframes desplazar {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ===== SECCIONES GENERALES ===== */
+.section-header,
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title,
+.titulo-seccion {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.highlight,
+.resaltado {
+    background: var(--gradiente-primario);
+    /* CORREGIDO: Propiedades estándar y de compatibilidad */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.section-subtitle,
+.subtitulo-seccion {
+    font-size: 1.2rem;
+    color: var(--gris);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.featured-section,
+.seccion-destacados,
+.services-section,
+.seccion-beneficios {
+    padding: 6rem 0;
+}
+
+.featured-section,
+.seccion-destacados {
+    background: var(--claro);
+}
+
+.services-section,
+.seccion-beneficios {
+    background: white;
+}
+
+/* ===== TARJETAS DE VEHÍCULOS ===== */
+.vehicle-card,
+.tarjeta-vehiculo {
+    background: white;
+    border-radius: var(--radio-borde-grande);
+    overflow: hidden;
+    box-shadow: var(--sombra-grande);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.vehicle-card:hover,
+.tarjeta-vehiculo:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra-doble);
+}
+
+.vehicle-image,
+.imagen-vehiculo {
+    height: 200px;
+    background: var(--gradiente-primario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+}
+
+.vehicle-content,
+.contenido-vehiculo {
+    padding: 1.5rem;
+}
+
+.vehicle-title,
+.titulo-vehiculo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+.vehicle-description,
+.descripcion-vehiculo {
+    color: var(--gris);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.vehicle-details,
+.detalles-vehiculo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.vehicle-price,
+.precio-vehiculo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primario);
+}
+
+.vehicle-badge,
+.etiqueta-vehiculo {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-new,
+.etiqueta-nuevo { 
+    background: var(--exito); 
+    color: white; 
+}
+.badge-used,
+.etiqueta-usado { 
+    background: var(--advertencia); 
+    color: white; 
+}
+
+/* ===== SERVICIOS Y BENEFICIOS ===== */
+.service-card,
+.tarjeta-beneficio {
+    background: white;
+    border-radius: var(--radio-borde-grande);
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: var(--sombra-grande);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.service-card:hover,
+.tarjeta-beneficio:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra-doble);
+}
+
+.premium-card {
+    background: linear-gradient(135deg, white 0%, #f8fafc 100%);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.service-icon,
+.icono-beneficio {
+    width: 80px;
+    height: 80px;
+    background: var(--gradiente-primario);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.service-card h4,
+.tarjeta-beneficio h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.service-card p,
+.tarjeta-beneficio p {
+    color: var(--gris);
+    margin-bottom: 1.5rem;
+}
+
+.service-features,
+.caracteristicas-beneficio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.service-features span,
+.caracteristicas-beneficio span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--oscuro);
+    font-weight: 500;
+}
+
+.service-features i,
+.caracteristicas-beneficio i {
+    color: var(--exito);
+}
+
+/* ===== SECCIÓN DE ACCIÓN ===== */
+.cta-section,
+.seccion-accion {
+    background: var(--gradiente-oscuro);
+    padding: 6rem 0;
+    color: white;
+    text-align: center;
+}
+
+.cta-content,
+.contenido-accion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-content h2,
+.contenido-accion h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.cta-content p,
+.contenido-accion p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+.cta-buttons,
+.botones-accion {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-premium-xl,
+.boton-principal-xl {
+    background: var(--gradiente-primario);
+    border: none;
+    border-radius: 50px;
+    padding: 1.2rem 2.5rem;
+    color: white;
+    font-size: 1.1rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra-grande);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-premium-xl:hover,
+.boton-principal-xl:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-extra);
+    color: white;
+}
+
+.btn-outline-premium-xl,
+.boton-secundario-xl {
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 1.2rem 2.5rem;
+    color: white;
+    font-size: 1.1rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline-premium-xl:hover,
+.boton-secundario-xl:hover {
+    border-color: var(--primario);
+    background: rgba(37, 99, 235, 0.1);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.premium-footer,
+.pie-pagina {
+    background: var(--mas-oscuro);
+    color: white;
+    padding: 4rem 0 2rem;
+}
+
+.footer-brand,
+.marca-pie {
+    margin-bottom: 2rem;
+}
+
+.footer-brand p,
+.marca-pie p {
+    color: rgba(255,255,255,0.7);
+    margin: 1rem 0;
+}
+
+.social-links,
+.enlaces-sociales {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a,
+.enlaces-sociales a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover,
+.enlaces-sociales a:hover {
+    background: var(--gradiente-primario);
+    transform: translateY(-2px);
+}
+
+.footer-links,
+.enlaces-pie {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.enlaces-pie li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a,
+.enlaces-pie a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover,
+.enlaces-pie a:hover {
+    color: var(--primario);
+}
+
+.contact-info,
+.info-contacto {
+    margin-top: 1rem;
+}
+
+.contact-info p,
+.info-contacto p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.contact-info i,
+.info-contacto i {
+    color: var(--primario);
+    width: 20px;
+}
+
+.footer-bottom,
+.pie-inferior {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero-title,
+    .titulo-hero,
+    .sales-title,
+    .catalog-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title,
+    .titulo-seccion {
+        font-size: 2rem;
+    }
+    
+    .hero-buttons,
+    .botones-hero,
+    .cta-buttons,
+    .botones-accion {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-stats,
+    .estadisticas-hero,
+    .sales-stats,
+    .catalog-stats {
+        justify-content: center;
+    }
+    
+    .floating-card,
+    .tarjeta-flotante {
+        position: relative;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-visual,
+    .visual-hero {
+        height: auto;
+        margin-top: 2rem;
+    }
+    
+    .brands-scroll,
+    .carrusel-marcas {
+        animation: desplazar 20s linear infinite;
+    }
+}
+
+/* Estilos para los nuevos íconos de vehículos */
+.fa-sedan:before { content: "🚗"; }
+.fa-car-side:before { content: "🚙"; }
+.fa-car-alt:before { content: "🚘"; }
+
+/* Si los íconos no se muestran como emojis, usa Font Awesome */
+.fa-sedan, .fa-car-side, .fa-car-alt {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+}
+
+.fa-sedan:before { content: "\f1b9"; }
+.fa-car-side:before { content: "\f5e4"; }
+.fa-car-alt:before { content: "\f5e4"; }
+
+/* Estilos para las tarjetas de vehículos */
+.vehicle-img-placeholder {
+    height: 200px;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primario);
+}
+
+/* Estilos para el menú de usuario */
+.dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 0.1rem 0;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--gradiente-primario);
+    color: white;
+    transform: translateX(5px);
+}
+
+.dropdown-divider {
+    margin: 0.5rem 0;
+}
+
+/* Transiciones suaves para mostrar/ocultar elementos */
+.nav-item {
+    transition: all 0.3s ease;
+}
+
+/* Estilos para el indicador de usuario logueado */
+.navbar-nav .nav-link[data-bs-toggle="dropdown"] {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 0.5rem 1rem !important;
+}
+
+.navbar-nav .nav-link[data-bs-toggle="dropdown"]:hover {
+    background: rgba(255,255,255,0.2);
+
+}
+
+
+
+/* Estilos para el mini catálogo de imágenes */
+.gallery-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.gallery-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.gallery-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.car-image {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.car-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover .car-img {
+    transform: scale(1.05);
+}
+
+.car-info {
+    padding: 20px;
+}
+
+.car-model {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+.car-specs {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.car-specs span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.car-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #10b981;
+    margin: 10px 0;
+}
+
+.car-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.feature-tag {
+    background: #f3f4f6;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #4b5563;
+}
+
+.car-action {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-details {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.btn-details:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.btn-favorite {
+    width: 45px;
+    background: #f3f4f6;
+    border: none;
+    border-radius: 10px;
+    color: #6b7280;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-favorite:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-favorite.active {
+    background: #ef4444;
+    color: white;
+}
+
+.car-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #10b981;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.view-more-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-view-more {
+    background: transparent;
+    border: 2px solid #667eea;
+    color: #667eea;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-view-more:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .car-specs {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .car-features {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-section {
+        padding: 60px 0;
+    }
+    
+    .car-image {
+        height: 180px;
+    }
+    
+    .car-model {
+        font-size: 1.1rem;
+    }
+    .car-price {
+        font-size: 1.3rem;
+}
+}
